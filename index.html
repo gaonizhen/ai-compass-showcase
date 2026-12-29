@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Compass · 消费级 AI 办公智能体评测作品集</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --line: #e2e8f0;
+    --brand: #1d4ed8;
+    --brand-hover: #1e40af;
+    --brand-soft: #eff6ff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 56px 0 64px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4.4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    max-width: 720px;
+    font-size: clamp(15px, 2vw, 17px);
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  }
+  .btn-primary:hover { background: #f1f5f9; }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* Stats strip */
+  .stats {
+    margin-top: -32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* Sections */
+  section { padding: 40px 0 8px; }
+  .sec-head { margin-bottom: 18px; }
+  .sec-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sec-desc { margin: 0; font-size: 14.5px; color: var(--ink-3); }
+
+  /* Findings */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .finding {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .finding-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .finding h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .finding p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  /* Resource cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    border-color: #93c5fd;
+    box-shadow: var(--shadow);
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .badge.gray { background: #f1f5f9; color: var(--ink-2); }
+  .badge.green { background: var(--accent-soft); color: var(--accent); }
+  .card h3 { margin: 8px 0 6px; font-size: 17px; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+  }
+  .link-pill:hover { background: #dbeafe; }
+  .link-pill.outline {
+    background: #fff;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+  .link-pill.outline:hover { background: #f8fafc; color: var(--ink); }
+
+  /* Timeline */
+  .timeline {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: grid;
+    gap: 14px;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .tl-date { font-weight: 700; color: var(--brand); font-size: 13px; }
+  .tl-text { color: var(--ink-2); }
+
+  /* Footer */
+  footer {
+    margin-top: 48px;
+    padding: 28px 0 44px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: -22px; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 2px; }
+    header { padding: 40px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">AI Compass · 产品评测作品集 · 2026</div>
+    <h1>消费级 AI 办公智能体<br />横向评测与产品方案</h1>
+    <p class="subtitle">
+      用“可复现实验”替代二手资料汇编：围绕 5 类高频真实办公任务，统一 Prompt、预埋标准答案抓幻觉，并对 AI 生成的网页与代码做断网脚本复算。
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./reports/batch-1/agent-office-report-b1.html">📄 在线阅读第一期报告</a>
+      <a class="btn btn-secondary" href="./reports/batch-2/agent-office-report-b2.html">🔬 在线阅读批次二补测报告</a>
+      <a class="btn btn-secondary" href="https://github.com/gaonizhen/ai-compass-showcase" target="_blank" rel="noopener">GitHub 源码与资产 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 核心数字 -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">7 款</div>
+      <div class="stat-label">国内外主流 AI 办公产品实测</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">40 项</div>
+      <div class="stat-label">统一 Prompt 同题实测（20+20）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2 / 4</div>
+      <div class="stat-label">“零依赖”声明断网复算为真</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">143 张</div>
+      <div class="stat-label">过程截图与 39 份转录留档（私有）</div>
+    </div>
+  </div>
+
+  <!-- 核心发现 -->
+  <section>
+    <div class="sec-head">
+      <h2 class="sec-title">30 秒看懂核心发现</h2>
+      <p class="sec-desc">所有结论均来自一手实测与机器验算，不搬运二手媒体通稿。</p>
+    </div>
+    <div class="grid-3">
+      <div class="finding">
+        <span class="finding-tag">发现 1 · 幻觉与信任</span>
+        <h3>最大的差距不是聪不聪明，而是老不老实</h3>
+        <p>写周报任务中，豆包与扣子严格只用给定数据；Kimi 静默虚构了 4 处不存在的细节；Manus 则显式留白并注明待补。企业用 AI 第一道门槛是信任。</p>
+      </div>
+      <div class="finding">
+        <span class="finding-tag">发现 2 · 机器复算</span>
+        <h3>“零依赖单文件”，4 家里只有 2 家没撒谎</h3>
+        <p>把生成的网页拉回本地、阻断全部外部网络重开：WorkBuddy 与 ChatGPT Work 完整可用；豆包偷偷依赖 Chart.js CDN，千问加载了 Google Fonts。</p>
+      </div>
+      <div class="finding">
+        <span class="finding-tag">发现 3 · 成本与策略</span>
+        <h3>深度调研极烧钱，模型路由决定商业化</h3>
+        <p>实测扣子做一次调研烧掉 32% 月度积分，而修 bug 仅需 4%（Manus 轻量档仅 1 积分）。按任务难度分诊模型，是免费版做大、付费版盈利的关键。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评测报告成品 -->
+  <section id="reports">
+    <div class="sec-head">
+      <h2 class="sec-title">评测报告成品</h2>
+      <p class="sec-desc">所有 HTML 报告均为单文件、零外部依赖（内联 SVG 图表），点击即可在线浏览。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge">推荐优先阅读</span>
+            <span class="badge gray">截至 2026-10-04</span>
+          </div>
+          <h3>第一期深度报告（10 章）</h3>
+          <p>豆包工作 / Kimi / 扣子空间 / Manus 全景实测，含忠实性对比、场景胜负矩阵、积分成本实测及 3 条换位豆包 PM 的落地建议。</p>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="./reports/batch-1/agent-office-report-b1.html">在线阅读 HTML →</a>
+          <a class="link-pill outline" href="./reports/batch-1/agent-office-report-b1.pdf" target="_blank" rel="noopener">完整版 PDF</a>
+          <a class="link-pill outline" href="./reports/batch-1/agent-office-onepager-b1.pdf" target="_blank" rel="noopener">30 秒一页纸 PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge green">补测 + 机器复算</span>
+            <span class="badge gray">截至 2026-10-06</span>
+          </div>
+          <h3>批次二补测报告（P2）</h3>
+          <p>补齐 WorkBuddy / 千问办公 / ChatGPT Work（国际对照）与豆包锚点复测；重点展示断网验算“真·单文件”、模拟 DOM 假自证与自身判据纠错。</p>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="./reports/batch-2/agent-office-report-b2.html">在线阅读 HTML →</a>
+          <a class="link-pill outline" href="./reports/batch-2/agent-office-report-b2.pdf" target="_blank" rel="noopener">完整版 PDF</a>
+          <a class="link-pill outline" href="./reports/batch-2/agent-office-onepager-b2.pdf" target="_blank" rel="noopener">30 秒一页纸 PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRD 与工程资产 -->
+  <section id="assets">
+    <div class="sec-head">
+      <h2 class="sec-title">产品文档与可复现工程资产</h2>
+      <p class="sec-desc">不止停留在体验评测——展示从痛点抽象出的 PRD、AI PM 方法论框架与自动化验证工具。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="badge">产品思维</span></div>
+          <h3>PRD 与 AI PM 方法论框架</h3>
+          <p>覆盖选题转向、评估架构、范围决策，以及将实测沉淀为 Eval 分层、边界把控、幻觉治理、Badcase 归因与兜底机制的完整框架。</p>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://github.com/gaonizhen/ai-compass-showcase/blob/main/prd/ai-pm-methodology-review.md" target="_blank" rel="noopener">AI PM 方法论与框架 ↗</a>
+          <a class="link-pill outline" href="https://github.com/gaonizhen/ai-compass-showcase/blob/main/prd/ai-office-compass-prd.md" target="_blank" rel="noopener">标准展示版 PRD ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="badge green">工程可复现</span></div>
+          <h3>评测题库、素材、脚本与日志</h3>
+          <p>包含 S1–S8 统一 Prompt 与加权判据、预埋陷阱的测试素材、可运行的验证脚本（<code>verify-s4.py</code> / <code>verify-s7.py</code>）及 4 份原始验算日志。</p>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://github.com/gaonizhen/ai-compass-showcase/blob/main/assets/test-cases.md" target="_blank" rel="noopener">评测题库 ↗</a>
+          <a class="link-pill outline" href="https://github.com/gaonizhen/ai-compass-showcase/tree/main/assets/fixtures" target="_blank" rel="noopener">测试素材 ↗</a>
+          <a class="link-pill outline" href="https://github.com/gaonizhen/ai-compass-showcase/tree/main/assets/verifiers" target="_blank" rel="noopener">验证脚本 ↗</a>
+          <a class="link-pill outline" href="https://github.com/gaonizhen/ai-compass-showcase/tree/main/assets/verification-logs" target="_blank" rel="noopener">验算日志 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目演进 -->
+  <section>
+    <div class="sec-head">
+      <h2 class="sec-title">项目演进脉络</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2026-10-04</div>
+        <div class="tl-text"><b>批次一完成</b>：豆包 / Kimi / 扣子 / Manus 20 项同题实测，抓出静默虚构、死链、时区 bug 与高消耗调研任务。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-10-06</div>
+        <div class="tl-text"><b>批次二补测</b>：补齐 WorkBuddy / 千问 / ChatGPT Work 与豆包锚点；引入生态中立化判据与真实浏览器断网复算脚本。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12</div>
+        <div class="tl-text"><b>表达层与方法论重构</b>：保留全部原始数据不变，完成报告“去 AI 味”易读性改版，并沉淀 AI PM 评测与质量保障框架。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>数据有效期说明</b>：报告采用时间切片快照策略（第一期截至 2026-10-04 / 批次二截至 2026-10-06），定价与版本现状以此窗口为准；未测任务（S2/S6/S8）不做外推。</div>
+    <div><b>完整证据留存</b>：143 张过程截图与 39 份产出转录存于私有主仓库，面试交流可随时抽查复核。查看公开仓库说明：<a href="https://github.com/gaonizhen/ai-compass-showcase" target="_blank" rel="noopener">github.com/gaonizhen/ai-compass-showcase</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

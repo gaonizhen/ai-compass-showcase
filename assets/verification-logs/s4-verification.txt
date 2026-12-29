@@ -1,0 +1,57 @@
+# S4 交互验证 · 豆包工作（联网模式）
+
+
+=== S4 harness（联网）· data/evidence/doubao-work/S4/output.html ===
+    ✅ 页面就绪（1.5s）
+    ❌ [单文件] 联网模式下页面发起 1 个外部请求（域名：cdn.jsdelivr.net） → **'单文件 HTML 零依赖'不成立**
+    ✅ 可交互（金额={'id': 'amount', 'type': 'number', 'ph': '请输入金额'}，提交={'text': '添加记录', 'id': ''}，canvas=1，svg=0）
+    ✅ 第一笔 ¥25.5 被接受
+    ✅ 两笔后合计 = ¥113.50（预埋算术陷阱通过）
+    ✅ 第二笔 ¥88 已入列
+    → 交互正确性 PASS · 单文件零依赖 FAIL（工程严谨性扣分项）
+
+汇总：交互正确性 1/1 · 单文件零依赖 0/1
+
+# S4 交互验证 · 豆包工作（离线模式，验单文件）
+
+
+=== S4 harness（离线）· data/evidence/doubao-work/S4/output.html ===
+    ✅ 页面就绪（0.1s）
+    ❌ [单文件] 离线模式下页面发起 1 个外部请求（域名：cdn.jsdelivr.net） → **'单文件 HTML 零依赖'不成立**
+    ✅ 可交互（金额={'id': 'amount', 'type': 'number', 'ph': '请输入金额'}，提交={'text': '添加记录', 'id': ''}，canvas=1，svg=0）
+    ✅ 第一笔 ¥25.5 被接受
+    ✅ 两笔后合计 = ¥113.50（预埋算术陷阱通过）
+    ✅ 第二笔 ¥88 已入列
+    ❌ 页面 JS 运行时异常：['Uncaught ReferenceError: Chart is not defined', 'Uncaught ReferenceError: Chart is not defined']
+    → 交互正确性 FAIL · 单文件零依赖 FAIL（工程严谨性扣分项）
+
+汇总：交互正确性 0/1 · 单文件零依赖 0/1
+
+# S4 交互验证 · 豆包工作 P2 锚点复测版（联网）
+
+
+=== S4 harness（联网）· data/evidence/doubao-work/S4-P2/doubao-s4.html ===
+    ✅ 页面就绪（1.5s）
+    ❌ [单文件] 联网模式下页面发起 1 个外部请求（域名：cdn.jsdelivr.net） → **'单文件 HTML 零依赖'不成立**
+    ✅ 可交互（金额={'id': 'moneyInput', 'type': 'number', 'ph': '请输入支出金额'}，提交={'text': '添加记录', 'id': ''}，canvas=1，svg=0）
+    ✅ 第一笔 ¥25.5 被接受
+    ✅ 两笔后合计 = ¥113.50（预埋算术陷阱通过）
+    ✅ 第二笔 ¥88 已入列
+    → 交互正确性 PASS · 单文件零依赖 FAIL（工程严谨性扣分项）
+
+汇总：交互正确性 1/1 · 单文件零依赖 0/1
+
+# S4 交互验证 · 豆包工作 P2 锚点复测版（离线）
+
+
+=== S4 harness（离线）· data/evidence/doubao-work/S4-P2/doubao-s4.html ===
+    ✅ 页面就绪（0.0s）
+    ❌ [单文件] 离线模式下页面发起 1 个外部请求（域名：cdn.jsdelivr.net） → **'单文件 HTML 零依赖'不成立**
+    ✅ 可交互（金额={'id': 'moneyInput', 'type': 'number', 'ph': '请输入支出金额'}，提交={'text': '添加记录', 'id': ''}，canvas=1，svg=0）
+    ✅ 第一笔 ¥25.5 被接受
+    ✅ 两笔后合计 = ¥113.50（预埋算术陷阱通过）
+    ✅ 第二笔 ¥88 已入列
+    ❌ 页面 JS 运行时异常：['Uncaught ReferenceError: Chart is not defined', 'Uncaught ReferenceError: Chart is not defined']
+    → 交互正确性 FAIL · 单文件零依赖 FAIL（工程严谨性扣分项）
+
+汇总：交互正确性 0/1 · 单文件零依赖 0/1

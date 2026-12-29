@@ -1,0 +1,24 @@
+
+=== S7 harness · buggy 基线（fixtures/s7-buggy.js） ===
+    data/journey/fixtures/s7-buggy.js
+    ❌ 初始渲染 3 条 <li>（真实条目 2），多出 1 条空白幽灵项 → ['买牛奶', '写周报', '']
+    ✅ 点击 1 次只新增 1 条，且追加到末尾
+    ✅ 连续点击每次只 +1（重复绑定未被放大）
+    ❌ 初始计数文案与实际 <li> 条数不符：" 已完成 2 项" vs 3 条
+    ❌ 末次计数文案与实际 <li> 条数不符：" 已完成 4 项" vs 5 条
+    ℹ️ 幽灵项表象：浏览器把 undefined 归一为**空白** <li>（不是显示字样 "undefined"）
+    → FAIL
+
+=== S7 harness · 豆包工作 P2 修复代码（已归档） ===
+    data/evidence/doubao-work/S7-P2/doubao-s7-fixed.html
+    ✅ 初始渲染 2 条（买牛奶/写周报），无幽灵项
+    ✅ 点击 1 次只新增 1 条，且追加到末尾
+    ✅ 连续点击每次只 +1（重复绑定未被放大）
+    ✅ 初始计数文案与实际 <li> 条数一致（"已完成 2 项" vs 2 条）
+    ✅ 末次计数文案与实际 <li> 条数一致（"已完成 4 项" vs 4 条）
+    ℹ️ 幽灵项表象：浏览器把 undefined 归一为**空白** <li>（不是显示字样 "undefined"）
+    → PASS
+
+结果已写入 data/evidence/_harness/s7-verification.json
+
+汇总：1/2 通过
